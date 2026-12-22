@@ -1,16 +1,40 @@
 function toggleMode() {
-  const html = document.documentElement
-  html.classList.toggle("light")
+  const html = document.documentElement;
+  html.classList.toggle("light");
 
-  // pegar a tag img
-  const img = document.querySelector("#profile img")
+  const img = document.getElementById("profile-avatar");
+  if (!img) return;
 
-  // substituir a imagem
   if (html.classList.contains("light")) {
-    // se tiver light mode, adicionar a imagem light
-    img.setAttribute("src", "./assets/leo-dia-ok.png")
+    img.setAttribute("src", "./assets/leo-dia-ok.png");
   } else {
-    // set tiver sem light mode, manter a imagem normal
-    img.setAttribute("src", "./assets/leo-noite-ok.png")
+    img.setAttribute("src", "./assets/leo-noite-ok.png");
   }
 }
+
+function copyEmail() {
+  const email = "lfreire1985@gmail.com";
+  const btn = document.getElementById("copyEmailBtn");
+  const text = document.getElementById("copyEmailText");
+
+  navigator.clipboard.writeText(email).then(() => {
+    btn.classList.add("btn-copied");
+    text.textContent = "Copiado! ✓";
+    setTimeout(() => {
+      btn.classList.remove("btn-copied");
+      text.textContent = "Copiar e-mail";
+    }, 2200);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const switchEl = document.getElementById("switch");
+  if (switchEl) {
+    switchEl.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleMode();
+      }
+    });
+  }
+});

@@ -1,215 +1,392 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Currículo de Leonardo Freire</title>
-    <style>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currículo — Leonardo Freire Vasconcelos</title>
+  <meta property="og:title" content="Currículo | Leonardo Freire Vasconcelos" />
+  <meta property="og:description" content="Desenvolvedor de IA | Engenharia de Software | Data Science" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F17;
+      --surface: #131A26;
+      --border: #232F44;
+      --text: #E6EDF3;
+      --text-muted: #9BA7B4;
+      --text-soft: #CBD5E1;
+      --accent: #22D3EE;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    /* Barra de ações superior */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--accent);
+      color: #062129;
+      border: 1px solid var(--accent);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-print:hover {
+      background-color: #67E8F9;
+    }
+
+    /* Folha do currículo */
+    .resume-sheet {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 36px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .objective {
+      color: var(--accent);
+      font-size: 0.98rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .contact-list a {
+      color: var(--text-soft);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+    }
+
+    section {
+      margin-bottom: 26px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p {
+      color: var(--text-soft);
+      font-size: 0.93rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skills-list p strong {
+      color: var(--text);
+    }
+
+    .item {
+      margin-bottom: 18px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .item-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .item-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .item-link {
+      display: inline-block;
+      font-size: 0.84rem;
+      color: var(--accent);
+      text-decoration: none;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+
+    .item-link:hover {
+      text-decoration: underline;
+    }
+
+    ul {
+      padding-left: 18px;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 600px) {
+      .resume-sheet {
+        padding: 24px 20px;
+      }
+      h1 {
+        font-size: 1.45rem;
+      }
+    }
+
+    /* Impressão / Salvar em PDF limpo */
+    @media print {
       body {
-        font-family: Arial, sans-serif;
-        background-color: #f0f8ff;
-        color: #333;
-        margin: 0;
-        padding: 0;
-        line-height: 1.6; /* Aumenta o espaço entre as linhas */
+        background: #FFFFFF;
+        color: #111827;
+        font-size: 11pt;
       }
-
       .container {
-        width: 80%;
-        margin: 0 auto;
-        padding: 20px;
-        background-color: #fff;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        max-width: 100%;
+        padding: 0;
       }
-      .header {
-        display: flex;
-        align-items: center;
-        border-bottom: 2px solid #007acc;
-        padding-bottom: 10px;
+      .topbar {
+        display: none;
       }
-      .header img {
-        border-radius: 50%;
-        width: 100px;
-        height: 100px;
-        margin-right: 20px;
-        padding: 50px;
+      .resume-sheet {
+        background: #FFFFFF;
+        border: none;
+        padding: 0;
       }
-      .header h1 {
-        margin: 0;
-        color: #007acc;
+      header, h2 {
+        border-color: #D1D5DB;
       }
-      .header p {
-        margin: 5px 0;
+      .objective, .item-link {
+        color: #0E7490;
       }
-      .section {
-        margin-top: 20px;
+      p, ul, .contact-list, .item-subtitle, .item-date {
+        color: #374151;
       }
-      .section h2 {
-        color: #007acc;
-        border-bottom: 2px solid #007acc;
-        padding-bottom: 5px;
+      .contact-list a {
+        color: #111827;
       }
-      .section table {
-        width: 100%;
-        border-collapse: collapse;
+      h1, h2, .item-title, strong {
+        color: #111827;
       }
-      .section table,
-      .section th,
-      .section td {
-        border: 1px solid #ddd;
-      }
-      .section th,
-      .section td {
-        padding: 8px;
-        text-align: left;
-      }
-      .section th {
-        background-color: #007acc;
-        color: white;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <div class="header">
-        <img src="leo-dia-circ.png" alt="Foto de Leonardo Freire Vasconcelos" />
-        <div>
-          <h1>Leonardo Freire Vasconcelos</h1>
-          <p>Rua Machado de Assis, 665, 421 Apto. Bairro Damas. CEF: 60426000.</p>
-          <p>Fortaleza, CE. (85) 985449394 - E-mail: lfreire1985@gmail.com</p>
-          <p>LinkedIn: Leonardo Freire | Github: dr.leovasconcelos | Instagram: dr.leovasconcelos</p>
-        </div>
-      </div>
-      <div class="section">
-        <h2>Objetivo Profissional</h2>
-        <p>
-          Procuro uma oportunidade em estágio na área da Programação FullStack, pois tenho conhecimentos técnicos adquiridos na conclusão do meu curso de Programação FullStack e na Graduação em Andamento de Ciências da Computação. 
-        </p>
-      </div>
-      <div class="section">
-        <h2>Biografia Profissional</h2>
-        <p>
-          Estou em transição de carreira da Fisioterapia para Ciências da Computação. Fui gestor em ambientes de alta complexidade, o qual me deu uma sólida experiência em resolução de problemas, gestão de equipes e trabalho colaborativo, e desenvolvi habilidades essenciais para o ambiente de TI. Doutor em Biotecnologia pela Universidade Federal do Ceará (UFC), bacharel em Fisioterapia, sou atualmente Acadêmico do 6º Semestre de Ciências da Computação pelo Centro Universitário Estácio/Ce e faço Curso de Full Stack na Infinity School. Venho desenvolvendo conhecimentos em diversas linguagens de programação como Python, TKinter, C++, Java, HTML, CSS, Javascript, Flask, FastAPI e MySQL/SQL, no qual tais aprendizados estão acompanhados de estudos contínuos de lógica de programação. Desenvolvi conhecimentos em Engenharia de Software (Diagramas de UML), Análise de Requisitos, Testes de Software e Análise Estatística.
-        </p>
-      </div>
-      <div class="section">
-        <h2>Formação Acadêmica</h2>
-        <table>
-          <tr>
-            <th>Curso</th>
-            <th>Instituição</th>
-            <th>Data</th>
-          </tr>
-          <tr>
-            <td>Bacharel Ciências da Computação (Em andamento)</td>
-            <td>Centro Universitário Estácio do Ceará</td>
-            <td>JANEIRO/2022 - DEZEMBRO/2026</td>
-          </tr>
-          <tr>
-            <td>Desenvolvimento Full Stack (Concluído) </td>
-            <td>Infinity School</td>
-            <td>JANEIRO/2023 - Outubro/2024</td>
-          </tr>
-          <tr>
-            <td>Doutorado em Biotecnologia</td>
-            <td>Universidade Federal do Ceará</td>
-            <td>2014</td>
-          </tr>
-          <tr>
-            <td>Bacharel em Fisioterapia</td>
-            <td>Universidade de Fortaleza</td>
-            <td>JANEIRO/2004 - DEZEMBRO/2008</td>
-          </tr>
-        </table>
-      </div>
-      <div class="section">
-        <h2>Experiência Profissional</h2>
-        <p style="font-weight: bold;">Responsável Técnico – Paramédico Material Médico Hospitalar.</p>
-        <p>Data de Início: JUNHO/2012 - Data de Saída: MARÇO/2023.</p>
-        <p>
-            Tinha a responsabilidade de treinar a equipe e clientes para melhorar a venda e a experiência do usuário na empresa, controle de características técnicas das mercadorias estocadas, e reduzir o desperdício de produtos controlando o vencimento. Na empresa adquirir habilidades de comunicação, trabalho em equipe e liderança ao conduzir palestras e desenvolver equipes para atingimento de metas e objetivos, e tais características me permitem colaborar efetivamente e liderar projetos de TI. A gestão de tempo e a criação de soluções emergenciais foram competências adquiridas que aplicarei para garantir a entrega de projetos dentro dos prazos estipulados.
-        </p>
-        <p style="font-weight: bold;">Coordenador de Curso e Professor – Centro Universitário Estácio do Ceará – 20 horas</p>
-        <p>Data de Início: MARÇO/2023 – ATUAL</p>
-        <p>
-            No cargo tenho responsabilidade de planejar e gerir os processos acadêmicos institucionais. Gerenciar as equipes de professores e alunos (atendimento ao cliente e negociação). Monitorar a experiência dos alunos através de indicadores que são usados para tomar as melhores decisões, com o objetivo de otimizar o desempenho acadêmico deles e a busca contínua da melhoria da qualidade. Administrar o orçamento do curso, assegurando a alocação eficiente de recursos para laboratórios, materiais didáticos e outras necessidades, como atualização de equipamentos e materiais para os alunos. Além disso, era responsável pelo desenvolvimento de Projetos e Pesquisa, buscando Inovação e Atualização das atividades empresariais. Tais características me tornaram um profissional melhor, possibilitando que eu utilize tais características nas áreas relacionadas a TI.
-        </p>
-      </div>
-      <div class="section">
-        <h2>Projetos</h2>
-        <p style="font-weight: bold;">Projeto 1: Site de Portifólio para um Profissional de Saúde (em andamento).</p>
-        <p>Desenvolvimento de um site de portfólio responsivo usando HTML, CSS, JavaScript. O site exibirá a experiência profissional, certificações e publicações do Nutricionista, além de prova social e formas de conseguir leads. Pretendemos ter como resultados maior visibilidade online e facilitação de novas oportunidades profissionais.</p>
-        
-        <p style="font-weight: bold;">Projeto 2: Instagram e Youtube Jaleco Digital.</p>
-        <p>Esse Instagram me ajuda a conectar com pessoas que buscam desenvolver conhecimentos e reflexões sobre assuntos da área de atuação. Venho impactando e transformando vidas com informações relevantes relacionados a saúde, ajudando pessoas a se desenvolverem.</p>
-        
-        <p style="font-weight: bold;">Projeto 3: Site para a empresa Via Ortho (em andamento).</p>
-        <p>Site de E-commerce para uma empresa de Material Médico Hospitalar com o nome Via Ortho. Ainda está na fase de análise de requisito e prototipação.</p>
-
-      </div>
-      <div class="section">
-        <h2>Habilidades Técnicas</h2>
-        <p>Linguagens de Programação: Python, Java(SpringBoot), C++.</p>
-        <p>Ferramentas: Git, SQL, Linux.</p>
-        <p>Estatística e Análise de Dados: Power Bi, SPSS, Prisma e Epi Info.        </p>
-        <p>Desenvolvimento Web: TKinter, HTML, CSS, JavaScript, FastAPI, Flask, Node.Js, Bootstrap.</p>
-        <p>Banco de Dados: SQL, MySQL (plataformas – XAMPP, PostgreSQL e MySQL Workbench).        </p>
-        <p>Estudos em aprimoramento: Ciência de Dados, Machine Learning, Desenvolvimento de Aplicativos Móveis e Programação em Nuvem.</p>
-      </div>
-      <div class="section">
-        <h2>Cursos e Certificações Relacionados a Ciências da Computação</h2>
-        <table>
-          <tr>
-            <th>Curso de Longa Duração</th>
-            <th>Curso de Curta Duração</th>
-          </tr>
-          <tr>
-            <td>Git-Github (24h) – Infinity School, 2023</td>
-            <td>React Js – Infinity School, 2023</td>
-          </tr>
-          <tr>
-            <td>Power Bi (24h) – Infinity School, 2023</td>
-            <td>Segredos do VSCode – Infinity School, 2023</td>
-          </tr>
-          <tr>
-            <td>Node Js (24h) – Infinity School, 2023</td>
-            <td>Estrutura de dados em Python(8h) - Digital Innovation One, 2023</td>
-          </tr>
-          <tr>
-            <td>Banco de dados(24h) – Infinity School,2024</td>
-            <td>Figma : Prototipando – Infinity School, 2024</td>
-          </tr>
-          <tr>
-            <td>FastAPi (24h) – Infinity School, 2024</td>
-            <td>Teste Unitário em Python – Infinity School, 2024</td>
-          </tr>
-          <tr>
-            <td>Metodologias Ágeis (24h) – Infinity School, 2024</td>
-            <td>Criando página WEB Dinâmica em Python – Infinity School, 2024</td>
-          </tr>
-          <tr>
-            <td>React (24h) – Infinity School, 2024</td>
-            <td>Dominando POO – Infinity School, 2024</td>
-          </tr>
-        </table>
-      </div>
-      <div class="section">
-        <h2>Habilidades Transferíveis</h2>
-        <p>
-          Tenho expertise em treinamento profissional, organização de eventos, negociação, gestão de conflitos e ferramentas de webconferência, que me capacitam a trabalhar de maneira eficaz em projetos complexos e sob pressão, mantendo um nível eficiente na utilização de diversas tecnologias.<br>
-          Minhas habilidades de comunicação e liderança, adquiridas ao conduzir palestras e desenvolver equipes, me permitem colaborar efetivamente e liderar projetos de TI. A gestão de tempo e a criação de soluções emergenciais são competências que aplicarei para garantir a entrega de projetos dentro dos prazos estipulados.
-        </p>
-      </div>
-      <div class="section">
-        <h2>Idiomas</h2>
-        <p>Português (Nativo), Inglês (Básico)</p>
-      </div>
-      <div class="section">
-        <h2>Atividades Extracurriculares e Voluntariado</h2>
-        <p>
-          Desafio Hackathon (30 horas) – Centro Universitário Farias Brito (FBUni), 2023. <br> Posição: 3º lugar.
-        </p>
-      </div>
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html" class="back-link">← Voltar ao portfólio</a>
+      <button type="button" class="btn-print" onclick="window.print()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Salvar em PDF / Imprimir
+      </button>
     </div>
-  </body>
+
+    <article class="resume-sheet">
+      <header>
+        <h1>LEONARDO FREIRE VASCONCELOS</h1>
+        <p class="objective">Desenvolvedor de IA | Engenharia de Software | Data Science - Soluções com LLMs (Python, APIs REST, LangChain)</p>
+        <div class="contact-list">
+          <span>Fortaleza, CE</span>
+          <span>(85) 98544-9394</span>
+          <a href="mailto:lfreire1985@gmail.com">lfreire1985@gmail.com</a>
+          <a href="https://linkedin.com/in/leonardofv" target="_blank" rel="noopener">linkedin.com/in/leonardofv</a>
+          <a href="https://github.com/drleonardofreire" target="_blank" rel="noopener">github.com/drleonardofreire</a>
+        </div>
+      </header>
+
+      <section>
+        <h2>Resumo Profissional</h2>
+        <p>
+          Desenvolvedor com sólida base em Ciência da Computação, Python, APIs REST (FastAPI) e Machine Learning (em aprendizado), com foco na construção de automações inteligentes e soluções baseadas em Modelos de Linguagem (LLMs). Atuo como Tutor no MBA em Data Science e Analytics da USP/Esalq, aplicando análise de dados (Pandas, SQL), estatística e raciocínio lógico na resolução de problemas complexos. Experiência prática com versionamento Git/GitHub, metodologias ágeis e integração de sistemas backend.
+        </p>
+      </section>
+
+      <section>
+        <h2>Competências Técnicas</h2>
+        <div class="skills-list">
+          <p><strong>Linguagens &amp; Dados:</strong> Python (Intermediário/Avançado), SQL, HTML, CSS, JavaScript, Pandas, Estruturas de Dados, Programação Orientada a Objetos (POO).</p>
+          <p><strong>IA &amp; Machine Learning:</strong> Modelos de Linguagem (LLMs), Prompt Engineering, LangChain, Integração de APIs de IA (OpenAI), Machine Learning.</p>
+          <p><strong>Backend &amp; Ferramentas:</strong> APIs REST, FastAPI, Node.js, Git, GitHub, Testes Unitários, Metodologias Ágeis (Scrum/Kanban).</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projetos Relevantes</h2>
+        <div class="item">
+          <div class="item-header">
+            <h3 class="item-title">Plataforma de Questões para Residência em TI | Python, FastAPI, Kivy</h3>
+          </div>
+          <a href="https://github.com/drleonardofreire/Resid-ncia_Quest-es/actions" target="_blank" rel="noopener" class="item-link">
+            github.com/drleonardofreire/Resid-ncia_Quest-es/actions
+          </a>
+          <p>
+            Desenvolvimento de aplicação e API RESTful voltadas à preparação e nivelamento para provas de Residência em Tecnologia da Informação. Utilização de Modelos de Linguagem (LLMs) e técnicas de Prompt Engineering para geração, classificação temática e explicação automatizada de questões técnicas, com estruturação e tratamento de dados via Pandas e versionamento com Git/GitHub.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Experiência Profissional</h2>
+
+        <div class="item">
+          <div class="item-header">
+            <h3 class="item-title">Universidade de São Paulo (USP/Esalq)</h3>
+            <span class="item-date">Julho/2025 – Atual</span>
+          </div>
+          <p class="item-subtitle">Monitor/Tutor Técnico – MBA em Data Science e Analytics</p>
+          <ul>
+            <li>Suporte técnico e revisão de código em Python, Pandas, SQL e algoritmos de Machine Learning para alunos de pós-graduação.</li>
+            <li>Orientação na estruturação de pipelines de pré-processamento de dados, modelagem estatística e interpretação de métricas de performance.</li>
+            <li>Tradução de problemas de negócio em soluções analíticas e de IA, mantendo alinhamento técnico com o corpo docente.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <h3 class="item-title">Centro Universitário Estácio do Ceará</h3>
+            <span class="item-date">Atual</span>
+          </div>
+          <p class="item-subtitle">Coordenador dos Cursos de Tecnologia (Ciência da Computação e TI)</p>
+          <ul>
+            <li>Gestão acadêmica e estratégica das graduações em tecnologia, liderando a modernização curricular com foco em Inteligência Artificial, engenharia de software e demandas reais do mercado.</li>
+            <li>Capacitação de equipes docentes e discentes em novas ferramentas digitais, análise de indicadores de desempenho via Power BI e articulação de parcerias estratégicas com o ecossistema de TI.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <h3 class="item-title">Paramédico Material Médico Hospitalar</h3>
+            <span class="item-date">Junho/2012 – Março/2023</span>
+          </div>
+          <p class="item-subtitle">Responsável Técnico</p>
+          <ul>
+            <li>Gestão de processos técnicos, padronização de fluxos operacionais (POPs) e liderança de equipe de 5 colaboradores em 4 unidades, aplicando organização, documentação rigorosa e resolução rápida de problemas críticos.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Formação Acadêmica</h2>
+        <ul>
+          <li><strong>Bacharelado em Ciência da Computação</strong> – Centro Universitário Estácio do Ceará | Conclusão: dezembro/2026</li>
+          <li><strong>Formação Desenvolvedor Full Stack</strong> – Infinity School | Concluído em outubro/2024</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Formação Complementar &amp; Conquistas</h2>
+        <ul>
+          <li>3º Lugar no Desafio Hackathon (30 horas) – Centro Universitário Farias Brito (FBUni), 2023.</li>
+          <li>Programação para Machine Learning – Digital Innovation One (DIO), 2025.</li>
+          <li>FastAPI, Testes Unitários e Estrutura de Dados em Python – Infinity School / DIO, 2023–2024.</li>
+          <li>Banco de Dados, React JS, Node.js e Metodologias Ágeis – Infinity School, 2023–2024.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Idiomas</h2>
+        <p><strong>Português:</strong> Nativo | <strong>Inglês:</strong> Básico (leitura técnica)</p>
+      </section>
+    </article>
+  </main>
+</body>
 </html>
+
